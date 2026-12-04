@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // プリセットプレビューのデプロイ先URLをまとめたPRコメント本文(Markdown)を
-// 標準出力に書く。Cloudflare Pages へのデプロイURLは PREVIEW_URL で受け取る。
+// 標準出力に書く。Cloudflare Workers の Preview URL は PREVIEW_URL で受け取る。
 //
-// 使い方: PREVIEW_URL=https://pr-1.oxc-config-preview.pages.dev \
+// 使い方: PREVIEW_URL='https://pr-1-oxc-config-preview.<subdomain>.workers.dev' \
 //         node .github/scripts/preview-comment.mjs
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';

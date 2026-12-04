@@ -1,6 +1,6 @@
 // 各プリセットの effective ルールを vite-plus-inspector で静的HTMLに書き出し、
 // それらをまとめる index.html を生成する。生成物は dist-preview/ に出力し、
-// Cloudflare Pages へそのままアップロードできる自己完結HTMLになる。
+// Cloudflare Workers の静的アセットとしてそのままアップロードできる自己完結HTMLになる。
 //
 // セキュリティ: npx/pnpx は使わず、ローカルにインストールされた vp-inspect /
 // vp のバイナリ（node_modules/.bin）だけを実行する。
