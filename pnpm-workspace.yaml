@@ -11,9 +11,9 @@ strictDepBuilds: true
 
 allowBuilds:
   esbuild: false
-  # wranglerの依存。画像最適化用だが pages deploy では不要
+  # wranglerの依存。画像最適化用だが静的アセットの deploy・preview では不要
   sharp: false
-  # wranglerの依存。pages deployはAPIアップロードのみでworkerd実行は不要
+  # wranglerの依存。deploy・previewはAPIアップロードのみでworkerd実行は不要
   workerd: false
 
 verifyDepsBeforeRun: install

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "oxc-config-preview",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "../../dist-preview",
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+}
