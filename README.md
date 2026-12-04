@@ -4,7 +4,7 @@ Shareable lint and format presets for [Vite+](https://viteplus.dev/), built on t
 
 Strict by default. Composable via oxlint's native `extends`.
 
-> **Browse the effective rules of every layer:** <https://oxc-config-preview.pages.dev>
+> **Browse the effective rules of every layer:** <https://oxc-config-preview.kosakanoki.workers.dev>
 
 ## Install
 
