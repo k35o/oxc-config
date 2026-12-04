@@ -103,15 +103,15 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
-    "@k8o/html-nest": "0.2.0",
-    "@types/node": "26.6.6",
+    "@k8o/html-nest": "0.2.1",
+    "@types/node": "26.6.11",
     "oxlint-tailwindcss": "1.17.2",
     "publint": "0.3.25",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite-plus": "1.7.0",
-    "vite-plus-inspector": "1.0.0",
-    "wrangler": "4.167.0"
+    "vite-plus": "1.8.0",
+    "vite-plus-inspector": "1.0.1",
+    "wrangler": "4.168.0"
   },
   "peerDependencies": {
     "@k8o/html-nest": ">=0.2.0",
