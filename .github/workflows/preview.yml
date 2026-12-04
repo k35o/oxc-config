@@ -35,6 +35,8 @@ jobs:
 
       - name: Publish previews to Cloudflare Workers
         id: preview
+        # cf reads cloudflare.config.ts only from the directory it runs in
+        working-directory: .github/preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 31074c2d041f3ceb8a5bb3fc51dd3bfa
@@ -47,10 +49,10 @@ jobs:
             exit 0
           fi
           if [ "$IS_MAIN" = 'true' ]; then
-            pnpm exec wrangler deploy --config .github/preview/wrangler.jsonc
+            pnpm exec cf deploy ../../dist-preview
           else
-            output=$(pnpm exec wrangler preview --config .github/preview/wrangler.jsonc --name "pr-$PR_NUMBER" --json)
-            url=$(printf '%s' "$output" | node -e 'process.stdout.write(JSON.parse(require("node:fs").readFileSync(0, "utf8")).preview.urls[0])')
+            output=$(pnpm exec cf previews deploy ../../dist-preview --preview-name "pr-$PR_NUMBER")
+            url=$(printf '%s' "$output" | node -e 'process.stdout.write(JSON.parse(require("node:fs").readFileSync(0, "utf8")).preview_urls[0])')
             echo "url=$url" | tee -a "$GITHUB_OUTPUT"
           fi
 
