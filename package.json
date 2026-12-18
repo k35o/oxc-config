@@ -87,6 +87,7 @@
     "fmt": "vp fmt",
     "check": "vp check",
     "check:write": "vp check --fix",
+    "check:fast": "pnpm build && pnpm check && pnpm typecheck && pnpm check:package && pnpm test",
     "check:package": "publint --strict && attw --pack . --profile esm-only",
     "typecheck": "tsc --noEmit",
     "preview": "vp-inspect previews/nextjs",
