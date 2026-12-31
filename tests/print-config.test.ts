@@ -15,12 +15,18 @@ const fixtures = [
   'html-nest',
 ] as const;
 
-// vite-plus は自分の lint プラグインを絶対パスで登録する。パスは置き場所と
-// 依存の解決で変わるので、スナップショットには残さない。
-function maskAbsoluteSpecifier(key: string, value: unknown): unknown {
-  return key === 'specifier' && typeof value === 'string' && isAbsolute(value)
-    ? '<absolute path>'
-    : value;
+// vite-plus は自分の lint プラグインを絶対パスで登録する。パスと、パスで決まる
+// jsPlugins の並びは、置き場所と依存の解決で変わるので、スナップショットには残さない。
+function normalizeJsPlugins(key: string, value: unknown): unknown {
+  if (key === 'specifier' && typeof value === 'string' && isAbsolute(value)) {
+    return '<absolute path>';
+  }
+  if (key === 'jsPlugins' && Array.isArray(value)) {
+    return value.toSorted((a, b) =>
+      JSON.stringify(a).localeCompare(JSON.stringify(b)),
+    );
+  }
+  return value;
 }
 
 describe('print-config snapshots', () => {
@@ -35,7 +41,7 @@ describe('print-config snapshots', () => {
         status,
         `vp lint --print-config failed for "${name}":\nstderr:\n${stderr}\nstdout:\n${stdout}`,
       ).toBe(0);
-      const config: unknown = JSON.parse(stdout, maskAbsoluteSpecifier);
+      const config: unknown = JSON.parse(stdout, normalizeJsPlugins);
       expect(config).toMatchSnapshot();
     });
   }

@@ -3483,11 +3483,11 @@ exports[`print-config snapshots > tailwind 1`] = `
   "globals": {},
   "ignorePatterns": [],
   "jsPlugins": [
+    "oxlint-tailwindcss",
     {
       "name": "vite-plus",
       "specifier": "<absolute path>",
     },
-    "oxlint-tailwindcss",
   ],
   "options": {
     "typeAware": false,
